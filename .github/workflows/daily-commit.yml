@@ -12,6 +12,11 @@ jobs:
 
       - name: Make daily commit
         run: |
+          # lewati sekitar 30% hari secara acak
+          if [ $((RANDOM % 100)) -lt 30 ]; then
+            echo "Skip hari ini"
+            exit 0
+          fi
           git config user.name "Natanael Vine Djapri"
           git config user.email "natanaelvinedj@gmail.com"
           echo "Last updated: $(date)" > last_updated.txt
